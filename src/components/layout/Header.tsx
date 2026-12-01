@@ -41,7 +41,9 @@ export function Header() {
   const goTo = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
     setMenuOpen(false);
-    window.requestAnimationFrame(() => scrollToTarget(href));
+    // Met à jour l'adresse (#section) pour que le lien soit partageable et que « Retour » fonctionne
+    if (window.location.hash !== href) window.history.pushState(null, '', href);
+    scrollToTarget(href);
   };
   const isActive = (href: string) => activeSection === href.slice(1);
 

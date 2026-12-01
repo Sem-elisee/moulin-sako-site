@@ -40,17 +40,44 @@ export function initSmoothScroll() {
 
 export const getLenis = () => lenis;
 
-/** Défile jusqu'à une section (`#id`) ou une position en pixels, même si le défilement est en pause. */
-export function scrollToTarget(target: string | number) {
-  const element = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : null;
+/**
+ * Défile jusqu'à une section (`#id`) ou une position en pixels.
+ *
+ * Si Lenis est en pause (menu ouvert → `overflow` bloqué sur <html>), on attend qu'il redémarre :
+ * son redémarrage appelle `reset()`, qui annulerait une animation lancée trop tôt
+ * (c'est ce qui empêchait les liens du menu de défiler).
+ */
+export function scrollToTarget(target: string | number, { immediate = false } = {}) {
+  let element: HTMLElement | null = null;
+  try {
+    element = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : null;
+  } catch {
+    return; // ancre invalide dans l'adresse
+  }
   if (typeof target === 'string' && !element) return;
 
-  if (lenis) {
-    lenis.scrollTo(element ?? (target as number), { duration: 1.4, easing: easeOutExpo, force: true });
-    return;
-  }
-  if (element) element.scrollIntoView({ behavior: 'smooth' });
-  else window.scrollTo({ top: target as number, behavior: 'smooth' });
+  const run = () => {
+    if (lenis) {
+      lenis.scrollTo(element ?? (target as number), { duration: 1.4, easing: easeOutExpo, force: true, immediate });
+      return;
+    }
+    const behavior: ScrollBehavior = immediate ? 'instant' : 'smooth';
+    if (element) element.scrollIntoView({ behavior });
+    else window.scrollTo({ top: target as number, behavior });
+  };
+
+  // Attend (au plus ~1 s) que la page soit débloquée et que Lenis ait repris
+  let frames = 0;
+  const waitUntilFree = () => {
+    const locked = ['hidden', 'clip'].includes(getComputedStyle(document.documentElement).overflowY);
+    if ((locked || lenis?.isStopped) && frames++ < 60) {
+      window.requestAnimationFrame(waitUntilFree);
+      return;
+    }
+    // une image de plus : laisse passer le `transitionend` qui relance Lenis
+    window.requestAnimationFrame(run);
+  };
+  waitUntilFree();
 }
 
 export { gsap, ScrollTrigger };

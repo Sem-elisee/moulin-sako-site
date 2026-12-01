@@ -5,6 +5,8 @@ const STORAGE_KEY = 'msci-intro-seen';
 function shouldSkipIntro() {
   try {
     return (
+      // Arrivée par un lien vers une section (ex. …/#processus) : on va droit au but
+      (window.location.hash.length > 1 && window.location.hash !== '#accueil') ||
       sessionStorage.getItem(STORAGE_KEY) === '1' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     );

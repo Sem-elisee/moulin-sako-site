@@ -2,6 +2,7 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { IntroScreen } from '@/components/layout/IntroScreen';
 import { ScrollProgress } from '@/components/layout/ScrollProgress';
+import { useHashNavigation } from '@/hooks/useHashNavigation';
 import { useIntro } from '@/hooks/useIntro';
 import { useRevealOnScroll } from '@/hooks/useRevealOnScroll';
 import { useScrollAnimations } from '@/hooks/useScrollAnimations';
@@ -20,6 +21,7 @@ export default function App() {
   const intro = useIntro();
   const scrollProgress = useScrollProgress();
   useRevealOnScroll();
+  useHashNavigation();
 
   return (
     <div className="overflow-hidden bg-paper">
