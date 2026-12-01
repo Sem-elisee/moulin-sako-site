@@ -1,0 +1,182 @@
+@import 'tailwindcss';
+
+/* Breakpoints du design d'origine (desktop-first) */
+@custom-variant tablet (@media (max-width: 1000px));
+@custom-variant mobile (@media (max-width: 700px));
+
+@theme {
+  --font-sans: 'Manrope', sans-serif;
+  --font-serif: 'Instrument Serif', serif;
+
+  --color-night: #061d18;
+  --color-forest: #0a382d;
+  --color-signal: #ff9f1c;
+  --color-acid: #d8ff64;
+  --color-paper: #f0eee7;
+  --color-ink: #0a3028;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  /* Lenis gère déjà le lissage : le scroll natif doit rester instantané */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  body {
+    background: var(--color-night);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  a {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* Focus clavier visible partout (s'adapte à la couleur du texte : lisible sur fond clair, sombre ou orange) */
+  :focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  /* Les ancres ne passent pas sous le header fixe */
+  section[id],
+  footer[id] {
+    scroll-margin-top: 4rem;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  ::selection {
+    background: var(--color-signal);
+    color: var(--color-night);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+  }
+  em {
+    color: var(--color-signal);
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  /* Apparition au scroll — la classe .show est ajoutée par useRevealOnScroll */
+  .motion-in {
+    opacity: 0;
+    transform: translateY(38px);
+    transition:
+      opacity 0.85s ease,
+      transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .motion-in.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dégradés et textures réutilisés via des utilitaires Tailwind */
+@utility bg-hero-shade {
+  background:
+    linear-gradient(90deg, rgba(4, 26, 21, 0.82), rgba(4, 26, 21, 0.1) 56%, rgba(4, 26, 21, 0.4)),
+    linear-gradient(0deg, rgba(4, 26, 21, 0.86), transparent 55%);
+}
+@utility bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+}
+@utility bg-industry-shade {
+  background:
+    linear-gradient(90deg, rgba(6, 29, 24, 0.92), rgba(6, 29, 24, 0.45)),
+    linear-gradient(0deg, rgba(6, 29, 24, 0.98), transparent 60%);
+}
+@utility bg-process-shade {
+  background: linear-gradient(0deg, rgba(6, 29, 24, 0.65), transparent 45%);
+}
+
+/* Animations */
+@keyframes intro-word {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes intro-line {
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes title-up {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes image-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes horizon-track {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .motion-in {
+    opacity: 1;
+    transform: none;
+  }
+}
