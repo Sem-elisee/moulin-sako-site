@@ -84,6 +84,60 @@
     opacity: 1;
     transform: translateY(0);
   }
+
+  /* Pastille « Parlons-nous » : s'allonge au survol et affiche « Contactez-Nous ».
+     :hover simple (sans @media (hover: hover)) pour fonctionner sur tous les PC. */
+  .cta-pill {
+    --s: clamp(60px, 8vw, 110px);
+    --ease: cubic-bezier(0.76, 0, 0.24, 1);
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    height: var(--s);
+    width: var(--s);
+    overflow: hidden;
+    border-radius: 9999px;
+    transition:
+      width 0.5s var(--ease),
+      gap 0.5s var(--ease);
+  }
+  .cta-pill__text {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    font-family: var(--font-sans);
+    font-size: calc(var(--s) * 0.19);
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1;
+    transition:
+      max-width 0.5s var(--ease),
+      opacity 0.25s ease;
+  }
+  .cta-pill__arrow {
+    flex-shrink: 0;
+    width: calc(var(--s) * 0.32);
+    height: calc(var(--s) * 0.32);
+    transition: transform 0.5s var(--ease);
+  }
+  .cta:hover .cta-pill,
+  .cta:focus-visible .cta-pill {
+    width: calc(var(--s) * 3);
+    gap: calc(var(--s) * 0.12);
+  }
+  .cta:hover .cta-pill__text,
+  .cta:focus-visible .cta-pill__text {
+    max-width: calc(var(--s) * 2.2);
+    opacity: 1;
+    transition-delay: 0s, 0.12s;
+  }
+  .cta:hover .cta-pill__arrow,
+  .cta:focus-visible .cta-pill__arrow {
+    transform: rotate(-30deg);
+  }
 }
 
 /* Dégradés et textures réutilisés via des utilitaires Tailwind */

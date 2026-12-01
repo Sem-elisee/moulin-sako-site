@@ -14,15 +14,13 @@ export function Footer() {
         <a
           href={`mailto:${contact.email}`}
           aria-label={`Parlons-nous : écrire à ${contact.email}`}
-          className="group flex items-center justify-between border-b border-white/25 pt-[15px] pb-[35px] font-serif text-[clamp(80px,13vw,190px)] leading-none tracking-[-.05em] mobile:text-[65px]"
+          className="cta flex items-center justify-between border-b border-white/25 pt-[15px] pb-[35px] font-serif text-[clamp(80px,13vw,190px)] leading-none tracking-[-.05em] mobile:text-[65px]"
         >
           Parlons-nous
-          {/* Pastille qui s'allonge au survol pour révéler « Contactez-nous » */}
-          <span className="flex h-(--s) w-(--s) shrink-0 items-center justify-center overflow-hidden rounded-full bg-signal text-night [--s:clamp(60px,8vw,110px)] [transition:width_.5s_cubic-bezier(.76,0,.24,1)] group-hover:w-[calc(var(--s)*2.9)] group-focus-visible:w-[calc(var(--s)*2.9)]">
-            <span className="max-w-0 overflow-hidden font-sans text-[calc(var(--s)*.19)] font-semibold tracking-normal whitespace-nowrap opacity-0 [transition:max-width_.5s_cubic-bezier(.76,0,.24,1),opacity_.3s,margin_.5s] group-hover:mr-[calc(var(--s)*.12)] group-hover:max-w-[calc(var(--s)*2)] group-hover:opacity-100 group-hover:delay-100 group-focus-visible:mr-[calc(var(--s)*.12)] group-focus-visible:max-w-[calc(var(--s)*2)] group-focus-visible:opacity-100">
-              Contactez-nous
-            </span>
-            <Arrow className="h-[calc(var(--s)*.32)] w-[calc(var(--s)*.32)] shrink-0 [transition:transform_.5s_cubic-bezier(.76,0,.24,1)] group-hover:-rotate-30 group-focus-visible:-rotate-30" />
+          {/* Pastille qui s'allonge au survol pour afficher « Contactez-Nous » (styles : .cta-pill dans index.css) */}
+          <span className="cta-pill bg-signal text-night">
+            <span className="cta-pill__text">Contactez-Nous</span>
+            <Arrow className="cta-pill__arrow" />
           </span>
         </a>
         <p className="mt-5 text-[15px] text-white/70">
